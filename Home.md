@@ -66,13 +66,13 @@ select * from usermaster; -- Master table used to randomly select users from whe
 select * from users; -- Master table used to randomly select users from when generating an environment
 
 -- Purpose: List of variables used in Template files. 
--- Variables can be of type:
--- --  tablevaluegenerator: parmas1: name of table to query, params2: query used - eg: department like '%Finance%'
--- -- randomvaluegenerator: Randomly choose an integer in range parmas1: minimum integer params2: maximum integer
--- -- datevaluegenerator: Randomly Generate a date in sopecified format parmas1: Format like yyyy-MM-dd'T'HH:mm:ss or even specify epoch
--- -- sequentialvaluegenerator: Sequentially generate integer starting from specified number parmas1: Integer
--- -- dmztablegenerator: Queries dmzusermapping table & picks up some dmzaddress
--- -- randomexternalipgenerator: Chooses IPAddress from one of the chosen countries from user environment to use in external traffic
--- -- randomstringgenerator: Generates a random string of specified length. params1: length of string
--- Schema: variablename, variablegenerator,params1, params2,params3,params4,params5
+-- Variables can be of type: <br/>
+-- --  tablevaluegenerator: parmas1: name of table to query, params2: query used - eg: department like '%Finance%'<br/>
+-- -- randomvaluegenerator: Randomly choose an integer in range parmas1: minimum integer params2: maximum integer<br/>
+-- -- datevaluegenerator: Randomly Generate a date in sopecified format parmas1: Format like yyyy-MM-dd'T'HH:mm:ss or even specify epoch <br/>
+-- -- sequentialvaluegenerator: Sequentially generate integer starting from specified number parmas1: Integer <br/>
+-- -- dmztablegenerator: Queries dmzusermapping table & picks up some dmzaddress <br/>
+-- -- randomexternalipgenerator: Chooses IPAddress from one of the chosen countries from user environment to use in external traffic <br/>
+-- -- randomstringgenerator: Generates a random string of specified length. params1: length of string <br/>
+-- Schema: variablename, variablegenerator,params1, params2,params3,params4,params5 <br/>
 select * from variablemaster;
