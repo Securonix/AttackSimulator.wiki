@@ -18,6 +18,22 @@
 * Deploy war file in Tomcat (place war file in Tomcat_home/webapps)
 * Start Tomcat (bin/startup.sh)
 
+## End User Guide
+* Click on First Time User/Register link
+* Enter details , choose username & password to login
+* Email will be sent to administrator for approval
+* Once approved, you can login using the username & password provided during registration
+* Generate an Environment that mimics a real world organization
+** Enter number of "employees" in the company
+** Enter the number of devices that should be in DMZ
+** Enter the IPAddress of the syslog server & port that is open on the syslog server
+** Select countries from which network traffic will be observed
+* During the environment generation process, AttackSimulator will randomly pick up a set of users from the master user repository and make them part of your environment. Similarly, a set of DMZ devices will be generated & ip addresses from the countries you selected will be reserved for the events that are generated
+* Now, you can download the users file in comma delimited format & use it to ingest within SNYPR
+* Click on Orders tab in left panel
+* Choose the data source for which you want data. Place your order
+* Click on Run button to begin sending the data
+
 ## Database Schema
 
 -- **Purpose**: Used for storing configurations for simulating an attack <br/>
