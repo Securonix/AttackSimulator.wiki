@@ -1,6 +1,6 @@
 # Welcome to the AttackSimulator wiki!
 
-Purpose: The AttackSimulator application provides a web based application to generate data feeds that are  published via syslog. The following features are available using AttackSimulator:
+**Purpose**: The AttackSimulator application provides a web based application to generate data feeds that are  published via syslog. The following features are available using AttackSimulator:
 * Generate events in any format
 * Variable substitution within feeds (Example: Time, AccountNme, IPAddress etc)
 * Simulate real production data feeds based on an "Environment"
@@ -9,7 +9,7 @@ Purpose: The AttackSimulator application provides a web based application to gen
 * Multiple users can sign into Attack Simulator & each user has their own unique environment
 * Setup multiple syslog destinations  to send the data feeds
 
-Installation Steps:
+## Installation Steps:
 * Pre-requsite: MySQL 5.6 & Tomcat 8
 * Run the DB schema
 * Deploy Tomcat
@@ -20,19 +20,19 @@ Installation Steps:
 
 ## Database Schema
 
--- Purpose: Used for storing configurations for simulating an attack <br/>
-select * from attackconfiguration; -- Schema: (feedtype, description,transactionfile <br/>
-select * from attackdefinition; -- Schema: (feedtype, orderid, feedconfigid,userid,attackelement1,attackelement2 <br/>
-select * from attackdetails; -- Schema: (orderid, nextorderid <br/>
-select * from attackorders; -- Schema: (attackid,attackerid,threatid,username,secuserid,transactionfile,destinationip,destinatioportdayofattack,timeofattack,frequency <br/>
+-- **Purpose**: Used for storing configurations for simulating an attack <br/>
+**select * from attackconfiguration;** -- Schema: (feedtype, description,transactionfile <br/>
+**select * from attackdefinition;** -- Schema: (feedtype, orderid, feedconfigid,userid,attackelement1,attackelement2 <br/>
+**select * from attackdetails;** -- Schema: (orderid, nextorderid <br/>
+**select * from attackorders;** -- Schema: (attackid,attackerid,threatid,username,secuserid,transactionfile,destinationip,destinatioportdayofattack,timeofattack,frequency <br/>
 
--- Purpose: DMZ machines for an environment <br/>
--- Schema: (secuserid,dmzaddress,dmzhostname) <br/>
-select * from dmzusermapping; <br/>
+-- **Purpose:** DMZ machines for an environment <br/>
+-- **Schema:** (secuserid,dmzaddress,dmzhostname) <br/>
+**select * from dmzusermapping;** <br/>
 
--- Purpose: Countries for an environment <br/>
--- Schema: (secuserid,country) <br/>
-select * from extusermapping; <br/>
+-- **Purpose**: Countries for an environment <br/>
+-- **Schema**: (secuserid,country) <br/>
+**select * from extusermapping; <br/>**
 
 -- Purpose: Master Table of ipaddress range per country <br/>
 -- Schema: (iprangebegin,iprangeend,countrycode,country) <br/>
