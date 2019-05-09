@@ -20,52 +20,52 @@ Installation Steps:
 
 ## Database Schema
 
--- Purpose: Used for storing configurations for simulating an attack
+-- Purpose: Used for storing configurations for simulating an attack <br/>
 select * from attackconfiguration; -- Schema: (feedtype, description,transactionfile <br/>
-select * from attackdefinition; -- Schema: (feedtype, orderid, feedconfigid,userid,attackelement1,attackelement2
-select * from attackdetails; -- Schema: (orderid, nextorderid
-select * from attackorders; -- Schema: (attackid,attackerid,threatid,username,secuserid,transactionfile,destinationip,destinatioportdayofattack,timeofattack,frequency
+select * from attackdefinition; -- Schema: (feedtype, orderid, feedconfigid,userid,attackelement1,attackelement2 <br/>
+select * from attackdetails; -- Schema: (orderid, nextorderid <br/>
+select * from attackorders; -- Schema: (attackid,attackerid,threatid,username,secuserid,transactionfile,destinationip,destinatioportdayofattack,timeofattack,frequency <br/>
 
--- Purpose: DMZ machines for an environment
--- Schema: (secuserid,dmzaddress,dmzhostname)
-select * from dmzusermapping;
+-- Purpose: DMZ machines for an environment <br/>
+-- Schema: (secuserid,dmzaddress,dmzhostname) <br/>
+select * from dmzusermapping; <br/>
 
--- Purpose: Countries for an environment
--- Schema: (secuserid,country)
-select * from extusermapping;
+-- Purpose: Countries for an environment <br/>
+-- Schema: (secuserid,country) <br/>
+select * from extusermapping; <br/>
 
--- Purpose: Master Table of ipaddress range per country
--- Schema: (iprangebegin,iprangeend,countrycode,country)
-select * from ipcountry; 
+-- Purpose: Master Table of ipaddress range per country <br/>
+-- Schema: (iprangebegin,iprangeend,countrycode,country) <br/>
+select * from ipcountry;  <br/>
 
-select * from feedconfiguration; -- Schema: (feedtype,configfield1,configfield2,configfield3..configfield20)
-select * from feedconfigurationoptions; -- Schema: (feedconfigid,feedconfigfield,feedconfigfieldvalue)
+select * from feedconfiguration; -- Schema: (feedtype,configfield1,configfield2,configfield3..configfield20) <br/>
+select * from feedconfigurationoptions; -- Schema: (feedconfigid,feedconfigfield,feedconfigfieldvalue) <br/>
 
--- Purpose: Master Table relating feedtype to template file used to generate the events
--- Schema: (feedtype,transactionfilepath)
-select * from feedmaster; 
+-- Purpose: Master Table relating feedtype to template file used to generate the events <br/>
+-- Schema: (feedtype,transactionfilepath) <br/>
+select * from feedmaster; <br/>
 
--- Purpose: List of Orders placed by a user
--- Schema: (userid,feedtype,frequency,startdate,enddate,destinationip,destinationport,approved,threadid,weekendfactor)
-select * from orders; 
+-- Purpose: List of Orders placed by a user <br/>
+-- Schema: (userid,feedtype,frequency,startdate,enddate,destinationip,destinationport,approved,threadid,weekendfactor) <br/>
+select * from orders; <br/>
 
-select * from sec_role;
-select * from sec_user;
-select * from sec_user_sec_role;
+select * from sec_role; <br/>
+select * from sec_user; <br/>
+select * from sec_user_sec_role; <br/>
 
--- Purpose: Syslog destination for sending events
--- Schema:(secuserid,destinationip,destinationport)
-select * from usersyslogdetails;
+-- Purpose: Syslog destination for sending events <br/>
+-- Schema:(secuserid,destinationip,destinationport) <br/>
+select * from usersyslogdetails; <br/>
 
--- Purpose: Employee User Details in an Environment
--- Schema: (secuserid, userid,ipaddress1,ipaddress2,ipaddress3,workemail,lanid,account1,username,desktophostname,desktopipaddress,internalip)
+-- Purpose: Employee User Details in an Environment <br/>
+-- Schema: (secuserid, userid,ipaddress1,ipaddress2,ipaddress3,workemail,lanid,account1,username,desktophostname,desktopipaddress,internalip) <br/>
 select * from sysipusermapping; <br/>
-select * from userip; -- variable table firstname lastname ipaddress
-select * from useripaddress; -- variable table firstname lastname ipaddress
-select * from usermaster; -- Master table used to randomly select users from when generating an environment 
-select * from users; -- Master table used to randomly select users from when generating an environment
+select * from userip; -- variable table firstname lastname ipaddress <br/>
+select * from useripaddress; -- variable table firstname lastname ipaddress <br/>
+select * from usermaster; -- Master table used to randomly select users from when generating an environment <br/>
+select * from users; -- Master table used to randomly select users from when generating an environment <br/>
 
--- Purpose: List of variables used in Template files. 
+-- Purpose: List of variables used in Template files. <br/>
 -- Variables can be of type: <br/>
 -- --  tablevaluegenerator: parmas1: name of table to query, params2: query used - eg: department like '%Finance%'<br/>
 -- -- randomvaluegenerator: Randomly choose an integer in range parmas1: minimum integer params2: maximum integer<br/>
@@ -75,4 +75,4 @@ select * from users; -- Master table used to randomly select users from when gen
 -- -- randomexternalipgenerator: Chooses IPAddress from one of the chosen countries from user environment to use in external traffic <br/>
 -- -- randomstringgenerator: Generates a random string of specified length. params1: length of string <br/>
 -- Schema: variablename, variablegenerator,params1, params2,params3,params4,params5 <br/>
-select * from variablemaster;
+select * from variablemaster; <br/>
