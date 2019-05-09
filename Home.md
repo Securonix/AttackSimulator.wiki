@@ -21,7 +21,7 @@ Installation Steps:
 ## Database Schema
 
 -- Purpose: Used for storing configurations for simulating an attack
-select * from attackconfiguration; -- Schema: (feedtype, description,transactionfile
+select * from attackconfiguration; -- Schema: (feedtype, description,transactionfile <br/>
 select * from attackdefinition; -- Schema: (feedtype, orderid, feedconfigid,userid,attackelement1,attackelement2
 select * from attackdetails; -- Schema: (orderid, nextorderid
 select * from attackorders; -- Schema: (attackid,attackerid,threatid,username,secuserid,transactionfile,destinationip,destinatioportdayofattack,timeofattack,frequency
@@ -59,7 +59,7 @@ select * from usersyslogdetails;
 
 -- Purpose: Employee User Details in an Environment
 -- Schema: (secuserid, userid,ipaddress1,ipaddress2,ipaddress3,workemail,lanid,account1,username,desktophostname,desktopipaddress,internalip)
-select * from sysipusermapping; 
+select * from sysipusermapping; <br/>
 select * from userip; -- variable table firstname lastname ipaddress
 select * from useripaddress; -- variable table firstname lastname ipaddress
 select * from usermaster; -- Master table used to randomly select users from when generating an environment 
