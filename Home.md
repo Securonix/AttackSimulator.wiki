@@ -1,8 +1,26 @@
 # Welcome to the AttackSimulator wiki!
 
+Purpose: The AttackSimulator application provides a web based application to generate data feeds that are  published via syslog. The following features are available using AttackSimulator:
+* Generate events in any format
+* Variable substitution within feeds (Example: Time, AccountNme, IPAddress etc)
+* Simulate real production data feeds based on an "Environment"
+* Built-in variable generators like randomvaluegenerator, randomstringgenerator, randomexternalipgenerator, sequentialvaluegenerator,datevaluegenerator
+* Allows using Lookup information during the generation of feeds (Example: store possible protocols in a table & use these protocols in data feeds)
+* Multiple users can sign into Attack Simulator & each user has their own unique environment
+* Setup multiple syslog destinations  to send the data feeds
+
+Installation Steps:
+* Pre-requsite: MySQL 5.6 & Tomcat 8
+* Run the DB schema
+* Deploy Tomcat
+* Open Code in your IDE & Build it (AttackSimulator.war)
+* DB credentials are currently in multiple files (jdbc.properties)
+* Deploy war file in Tomcat (place war file in Tomcat_home/webapps)
+* Start Tomcat (bin/startup.sh)
+
 ## Database Schema
 
--- Purpose: Template attack file
+-- Purpose: Used for storing configurations for simulating an attack
 select * from attackconfiguration; -- Schema: (feedtype, description,transactionfile
 select * from attackdefinition; -- Schema: (feedtype, orderid, feedconfigid,userid,attackelement1,attackelement2
 select * from attackdetails; -- Schema: (orderid, nextorderid
