@@ -36,47 +36,48 @@
 
 -- Purpose: Master Table of ipaddress range per country <br/>
 -- Schema: (iprangebegin,iprangeend,countrycode,country) <br/>
-select * from ipcountry;  <br/>
+**select * from ipcountry;  <br/>**
 
 -- Schema: (feedtype,configfield1,configfield2,configfield3..configfield20) <br/>
-select * from feedconfiguration;
+**select * from feedconfiguration;**
 
 -- Schema: (feedconfigid,feedconfigfield,feedconfigfieldvalue) <br/>
-select * from feedconfigurationoptions; 
+**select * from feedconfigurationoptions; **
 
 -- Purpose: Master Table relating feedtype to template file used to generate the events <br/>
 -- Schema: (feedtype,transactionfilepath) <br/>
-select * from feedmaster; <br/>
+**select * from feedmaster; <br/>**
 
--- Purpose: List of Orders placed by a user <br/>
--- Schema: (userid,feedtype,frequency,startdate,enddate,destinationip,destinationport,approved,threadid,weekendfactor) <br/>
-select * from orders; <br/>
+-- **Purpose**: List of Orders placed by a user <br/>
+-- **Schema**: (userid,feedtype,frequency,startdate,enddate,destinationip,destinationport,approved,threadid,weekendfactor) <br/>
+**select * from orders; <br/>**
 
--- Purpose: Stores the user information for AttackSimulator users <br/>
-select * from sec_role; <br/>
-select * from sec_user; <br/>
-select * from sec_user_sec_role; <br/>
+-- **Purpose**: Stores the user information for AttackSimulator users <br/>
+**select * from sec_role; <br/>**
+**select * from sec_user; <br/>**
+**select * from sec_user_sec_role; <br/>**
 
--- Purpose: Stores the Syslog destination for sending events <br/>
--- Schema:(secuserid,destinationip,destinationport) <br/>
-select * from usersyslogdetails; <br/>
+-- **Purpose**: Stores the Syslog destination for sending events <br/>
+-- **Schema**:(secuserid,destinationip,destinationport) <br/>
+**select * from usersyslogdetails; <br/>**
 
--- Purpose: Employee User Details in an Environment <br/>
--- Schema: (secuserid, userid,ipaddress1,ipaddress2,ipaddress3,workemail,lanid,account1,username,desktophostname,desktopipaddress,internalip) <br/>
-select * from sysipusermapping; <br/>
-select * from userip; -- variable table firstname lastname ipaddress <br/>
-select * from useripaddress; -- variable table firstname lastname ipaddress <br/>
-select * from usermaster; -- Master table used to randomly select users from when generating an environment <br/>
-select * from users; -- Master table used to randomly select users from when generating an environment <br/>
+-- **Purpose**: Employee User Details in an Environment <br/>
+-- **Schema**: (secuserid, userid,ipaddress1,ipaddress2,ipaddress3,workemail,lanid,account1,username,desktophostname,desktopipaddress,internalip) <br/>
+**select * from sysipusermapping; <br/>**
+**select * from userip; -- variable table firstname lastname ipaddress <br/>**
+**select * from useripaddress; -- variable table firstname lastname ipaddress <br/>**
+**select * from usermaster; -- Master table used to randomly select users from when generating an environment <br/>**
+-- **Purpose**: Master table used to randomly select users from when generating an environment <br/>**
+**select * from users; 
 
--- Purpose: List of variables used in Template files. <br/>
+-- **Purpose**: List of variables used in Template files. <br/>
 -- Variables can be of type: <br/>
--- --  tablevaluegenerator: parmas1: name of table to query, params2: query used - eg: department like '%Finance%'<br/>
--- -- randomvaluegenerator: Randomly choose an integer in range parmas1: minimum integer params2: maximum integer<br/>
--- -- datevaluegenerator: Randomly Generate a date in sopecified format parmas1: Format like yyyy-MM-dd'T'HH:mm:ss or even specify epoch <br/>
--- -- sequentialvaluegenerator: Sequentially generate integer starting from specified number parmas1: Integer <br/>
--- -- dmztablegenerator: Queries dmzusermapping table & picks up some dmzaddress <br/>
--- -- randomexternalipgenerator: Chooses IPAddress from one of the chosen countries from user environment to use in external traffic <br/>
--- -- randomstringgenerator: Generates a random string of specified length. params1: length of string <br/>
--- Schema: variablename, variablegenerator,params1, params2,params3,params4,params5 <br/>
-select * from variablemaster; <br/>
+-- --  **tablevaluegenerator**: parmas1: name of table to query, params2: query used - eg: department like '%Finance%'<br/>
+-- -- **randomvaluegenerator**: Randomly choose an integer in range parmas1: minimum integer params2: maximum integer<br/>
+-- -- **datevaluegenerator**: Randomly Generate a date in sopecified format parmas1: Format like yyyy-MM-dd'T'HH:mm:ss or even specify epoch <br/>
+-- -- **sequentialvaluegenerator**: Sequentially generate integer starting from specified number parmas1: Integer <br/>
+-- -- **dmztablegenerator**: Queries dmzusermapping table & picks up some dmzaddress <br/>
+-- -- **randomexternalipgenerator**: Chooses IPAddress from one of the chosen countries from user environment to use in external traffic <br/>
+-- -- **randomstringgenerator**: Generates a random string of specified length. params1: length of string <br/>
+-- **Schema**: variablename, variablegenerator,params1, params2,params3,params4,params5 <br/>
+**select * from variablemaster;** <br/>
