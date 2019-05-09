@@ -38,8 +38,11 @@ select * from extusermapping; <br/>
 -- Schema: (iprangebegin,iprangeend,countrycode,country) <br/>
 select * from ipcountry;  <br/>
 
-select * from feedconfiguration; -- Schema: (feedtype,configfield1,configfield2,configfield3..configfield20) <br/>
-select * from feedconfigurationoptions; -- Schema: (feedconfigid,feedconfigfield,feedconfigfieldvalue) <br/>
+-- Schema: (feedtype,configfield1,configfield2,configfield3..configfield20) <br/>
+select * from feedconfiguration;
+
+-- Schema: (feedconfigid,feedconfigfield,feedconfigfieldvalue) <br/>
+select * from feedconfigurationoptions; 
 
 -- Purpose: Master Table relating feedtype to template file used to generate the events <br/>
 -- Schema: (feedtype,transactionfilepath) <br/>
@@ -49,11 +52,12 @@ select * from feedmaster; <br/>
 -- Schema: (userid,feedtype,frequency,startdate,enddate,destinationip,destinationport,approved,threadid,weekendfactor) <br/>
 select * from orders; <br/>
 
+-- Purpose: Stores the user information for AttackSimulator users <br/>
 select * from sec_role; <br/>
 select * from sec_user; <br/>
 select * from sec_user_sec_role; <br/>
 
--- Purpose: Syslog destination for sending events <br/>
+-- Purpose: Stores the Syslog destination for sending events <br/>
 -- Schema:(secuserid,destinationip,destinationport) <br/>
 select * from usersyslogdetails; <br/>
 
